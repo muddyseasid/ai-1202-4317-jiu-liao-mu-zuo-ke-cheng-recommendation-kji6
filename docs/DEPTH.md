@@ -13,6 +13,7 @@
 | M5 | 业务裁决 | 把候选裁决为可接受或排除，记录业务依据和必要的数值。 | `src/woodagain/revisit_limits/service.py`、`src/woodagain/revisit_limits/limits_rules.py` | `tests/test_policy.py` |
 | M6 | 线上事件 | 把停用、授权、观测和预约事件绑定在对象修订与生效时刻上。 | `src/woodagain/attendance_events/service.py`、`src/woodagain/attendance_events/fold.py` | `tests/test_events.py` |
 | M7 | 响应记录 | 记载查询序号与裁决，产生可对账的结果及操作证据。 | `src/woodagain/workshop_card/service.py`、`src/woodagain/workshop_card/present.py` | `tests/test_receipt.py` |
+| M8 | 批量排座 | 每单一班，按各班余座在批内统一分配，稀缺者优先，逐单隔离错误。 | `src/woodagain/seat_planning/service.py`、`src/woodagain/seat_planning/allocator.py` | `tests/test_seat_plan.py`、`tests/test_seat_allocator.py` |
 
 ## 运行约束与回归验证
 
@@ -28,5 +29,9 @@
 | TRAP-50 | 两条召回路径分数级差过大 | 采用秩融合，缩放后排序一致 | `src/woodagain/course_search/postings.py` | `tests/test_recall.py::TestRecall::test_rank_fusion_is_invariant_under_channel_scaling` |
 | TRAP-53 | 同批次其余请求有不同长度 | 按请求独立构造和裁决候选 | `src/woodagain/workshop_card/service.py` | `tests/test_receipt.py::TestReceipt::test_mixed_batch_matches_single_request` |
 | TRAP-54 | 词典更新时旧检索条目被复用 | 联动更新各阶段版本与输入指纹 | `src/woodagain/semester_editions/service.py` | `tests/test_receipt.py::TestReceipt::test_revision_invalidates_every_stage_and_returns_from_new_process` |
+| TRAP-61 | 批内建议击穿班次余座上限 | 分配器对每个班次只发放 `free_seats` 个座位并断言不超额 | `src/woodagain/seat_planning/allocator.py` | `tests/test_seat_plan.py::TestSeatPlan::test_batch_suggestions_never_break_remaining_seat_limits` |
+| TRAP-62 | 后交学员无班可上而先交者占着最后座位 | 按当前可选数升序分配，先交者让到次优班并标记换班 | `src/woodagain/seat_planning/allocator.py` | `tests/test_seat_plan.py::TestSeatPlan::test_scarce_learner_takes_last_seat_and_earlier_order_is_reassigned` |
+| TRAP-63 | 换班建议绕开近七日曝光上限 | 换班候选复用业务裁决，被曝光上限屏蔽的班次不进可选集 | `src/woodagain/seat_planning/service.py` | `tests/test_seat_plan.py::TestSeatPlan::test_seven_day_exposure_cap_blocks_a_class_even_when_reassigning` |
+| TRAP-64 | 一单填错导致整批无建议 | 逐单捕获内容错误并按索引返回，其余订单正常排座 | `src/woodagain/seat_planning/service.py` | `tests/test_seat_plan.py::TestSeatPlan::test_one_bad_order_is_returned_alone_while_others_still_seat` |
 
 变动的完整示例在 `sample_data/class-catalog.json`。依次执行登记、发布、正常查询、线上事件、退化查询、增量发布及回滚，由 `demo` 在独立台账重放。

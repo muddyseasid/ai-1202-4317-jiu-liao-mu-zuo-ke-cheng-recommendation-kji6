@@ -20,7 +20,7 @@ PYTHONPATH=src python3 -m woodagain bootstrap
 PYTHONPATH=src python3 -m woodagain status
 ```
 
-`bootstrap` 把随附数据写入空台账。`suggest-class --input 文件` 读取一条 JSON 查询，`import`、`publish`、`rollback`、`signal` 接受同样的输入方式。`--input -` 从标准输入读取。请求结构见 [接口与数据说明](docs/SPEC.md)。
+`bootstrap` 把随附数据写入空台账。`suggest-class --input 文件` 读取一条 JSON 查询，`import`、`publish`、`rollback`、`signal` 接受同样的输入方式。`--input -` 从标准输入读取。请求结构见 [接口与数据说明](docs/SPEC.md)。批量排座使用 `POST /api/suggest-class/seat-plan`：每单只给一个建议班次，批内按各班余座上限统一分配，可选项少的学员优先，单条填错只退回该单。
 
 ## 启动服务
 

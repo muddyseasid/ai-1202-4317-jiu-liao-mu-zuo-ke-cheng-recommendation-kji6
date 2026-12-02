@@ -5,6 +5,7 @@ from .course_search import service as finder
 from .revisit_limits import service as review
 from .attendance_events import service as signals
 from .workshop_card import service as results
+from .seat_planning import service as seating
 from .domain import MARKET, FIELD_RULES
 from .primitives import Principal, Problem, RequestFrame, integer, key, moment, record, vector
 from .store import Store
@@ -49,6 +50,10 @@ class Desk:
     def lookup_many(self, packet, delegated_reader):
         with self.store.transaction(write=True) as write:
             return self.respond(write,vector(packet.get('queries'),'queries',24),delegated_reader)
+
+    def seat_plan(self, packet, delegated_reader):
+        with self.store.transaction(write=True) as write:
+            return seating.plan_seats(write, packet, delegated_reader)
 
     def respond(self, connection, question_set, delegated_reader):
         snapshot = versions.head(connection)

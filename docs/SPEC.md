@@ -31,6 +31,14 @@
 
 `request` 是同一身份下的幂等键。`at` 使用 UTC Unix 秒，省略时取当前时间。`limit` 范围为 1 至 20。已验证身份可通过 `follows` 指向自己的上一条请求，查询词「还有呢」会沿用原问题，并读取当前词典、目录与授权。相同请求键不能用于不同的输入。批量查询发送到 `POST /api/suggest-class/batch`，请求体为 `{"queries":[...]}`，最多 24 条，整批使用同一个发布版号。
 
+批量排座发送到 `POST /api/suggest-class/seat-plan`，请求体同为 `{"queries":[...]}`，最多 24 条。与 `/batch` 不同，排座端点为每单只给一个建议班次，并在批内统一分配各班余座：
+
+- 批内对任一班次出具的建议人数绝不超过该班次 `fields.free_seats`，响应的 `seats.initial` 与 `seats.remaining` 给出分配前后的余座。
+- 稀缺优先：可选项越少的学员越先挑，可选数相同时按批内提交顺序处理。后交且没有别班可上的学员可拿走最后一个座位，先交者被让到次优班次，并在 `assignment.reassigned=true`、`assignment.option_rank` 中体现换班。
+- 换班建议与普通建议走同一条业务裁决管线，受该学员 `frequency_cap` 与近七日曝光记录约束；被 `RECENT_EXPOSURE_LIMIT` 屏蔽的班次不进入可选集。无班可上时该单返回 `status=no_seat_available`。
+- 单条查询填错只退回这一单：该位置返回 `status=error` 与错误码（如 `UNKNOWN_QUERY_FACT`、`OBJECT_REQUIRED`），其余订单照常出建议；请求体结构错误（非对象、查询列表缺失或超限）仍整体拒绝。
+- 每条成功查询沿用 `request` 幂等键写入回执，重复提交返回相同分配，不会重复占用座位。
+
 | 请求字段 | JSON 类型 | 示例 |
 |---|---|---|
 | `materials` | 字符串数组 | `["frame", "box", "hardwood"]` |

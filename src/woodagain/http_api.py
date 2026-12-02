@@ -52,7 +52,8 @@ class Endpoint:
 def endpoints(desk):
     protected = (('/api/import',desk.stage),('/api/publish',desk.release),('/api/rollback',desk.restore),('/api/signals',desk.update))
     getters = (('/healthz',desk.health,'public'),('/api/state',desk.inspect,'status'))
-    readers = ((ROUTE,desk.lookup),(ROUTE+'/batch',desk.lookup_many))
+    readers = ((ROUTE,desk.lookup),(ROUTE+'/batch',desk.lookup_many),
+               (ROUTE+'/seat-plan',desk.seat_plan))
     ordered = {('GET',uri):Endpoint(call,level) for uri,call,level in getters}
     ordered.update({('POST',uri):Endpoint(call,'operator') for uri,call in protected})
     ordered.update({('POST',uri):Endpoint(call,'reader') for uri,call in readers})
