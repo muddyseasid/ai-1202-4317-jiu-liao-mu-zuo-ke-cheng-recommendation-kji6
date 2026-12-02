@@ -1,0 +1,30 @@
+{
+  "fields": {
+    "facilitator": {
+      "kind": "text"
+    },
+    "free_seats": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "hours": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "materials": {
+      "kind": "words"
+    },
+    "skill": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "tools": {
+      "kind": "words"
+    }
+  },
+  "market": "studio",
+  "title": "旧料木作课程推荐"
+}

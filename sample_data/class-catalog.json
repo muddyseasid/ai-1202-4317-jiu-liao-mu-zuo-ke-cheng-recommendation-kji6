@@ -1,0 +1,436 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {
+        "arm": "guest-a",
+        "propensity": 0.5,
+        "receipt": "attendance-02"
+      },
+      "event": "service-change",
+      "kind": "exposure",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "木作 旧料",
+      "term": "改旧木框"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "木作 旧料 复核",
+      "term": "改旧木框"
+    }
+  ],
+  "at": 1796176800,
+  "before": [
+    {
+      "at": 1796176200,
+      "data": {
+        "arm": "guest-a",
+        "propensity": 0.5,
+        "receipt": "attendance-01"
+      },
+      "event": "recent-impression",
+      "kind": "exposure",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "木作旧料相框使用手锯和直角尺，必须剔除订书钉，清理工作台计入课时。",
+        "closes": 1796205600,
+        "fields": {
+          "facilitator": "xiong",
+          "free_seats": 8,
+          "hours": 2,
+          "materials": [
+            "frame",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "hand-saw",
+            "square"
+          ]
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "相框裁切组复核",
+        "market": "studio",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "木作",
+          "旧料",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "SESSION_SUGGESTED"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "木作旧料相框使用手锯和直角尺，必须剔除订书钉，清理工作台计入课时。",
+        "closes": 1796205600,
+        "fields": {
+          "facilitator": "xiong",
+          "free_seats": 8,
+          "hours": 2,
+          "materials": [
+            "frame",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "hand-saw",
+            "square"
+          ]
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "相框裁切组",
+        "market": "studio",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "木作",
+          "旧料"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "木作旧料盒用木槌试榫，初学组保留练习材料。",
+        "closes": 1796205600,
+        "fields": {
+          "facilitator": "meng",
+          "free_seats": 5,
+          "hours": 3,
+          "materials": [
+            "box",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "mallet",
+            "square"
+          ]
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "旧盒榫接组",
+        "market": "studio",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "木作",
+          "旧料"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "木作旧料相框使用手锯和直角尺，必须剔除订书钉，清理工作台计入课时。",
+        "closes": 1796205600,
+        "fields": {
+          "facilitator": "xiong",
+          "free_seats": 8,
+          "hours": 2,
+          "materials": [
+            "frame",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "hand-saw",
+            "square"
+          ]
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "相框裁切组待生效",
+        "market": "studio",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "木作",
+          "旧料"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "木作旧料盒用木槌试榫，初学组保留练习材料。",
+        "closes": 1796176740,
+        "fields": {
+          "facilitator": "meng",
+          "free_seats": 5,
+          "hours": 3,
+          "materials": [
+            "box",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "mallet",
+            "square"
+          ]
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "旧盒榫接组旧档",
+        "market": "studio",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "木作",
+          "旧料"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "木作旧料相框使用手锯和直角尺，必须剔除订书钉，清理工作台计入课时。",
+        "closes": 1796205600,
+        "fields": {
+          "facilitator": "xiong",
+          "free_seats": 8,
+          "hours": 2,
+          "materials": [
+            "frame",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "hand-saw",
+            "square"
+          ]
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "studio",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "木作",
+          "旧料"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "facilitator": "meng",
+          "free_seats": 5,
+          "hours": 3,
+          "materials": [
+            "box",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "mallet",
+            "square"
+          ]
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "studio",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "木作旧料相框使用手锯和直角尺，必须剔除订书钉，清理工作台计入课时。",
+        "closes": 1796205600,
+        "fields": {
+          "facilitator": "xiong",
+          "free_seats": 8,
+          "hours": 2,
+          "materials": [
+            "frame",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "hand-saw",
+            "square"
+          ]
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "studio",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "木作",
+          "旧料"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "木作旧料相框使用手锯和直角尺，必须剔除订书钉，清理工作台计入课时。",
+        "closes": 1796205600,
+        "fields": {
+          "facilitator": "xiong",
+          "free_seats": 8,
+          "hours": 2,
+          "materials": [
+            "frame",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "hand-saw",
+            "square"
+          ]
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "相框裁切组",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "木作",
+          "旧料"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "木作旧料相框使用手锯和直角尺，必须剔除订书钉，清理工作台计入课时。",
+        "closes": 1796205600,
+        "fields": {
+          "facilitator": "xiong",
+          "free_seats": 8,
+          "hours": 2,
+          "materials": [
+            "frame",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "hand-saw",
+            "square"
+          ]
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "相框裁切组",
+        "market": "studio",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "木作",
+          "旧料"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "木作旧料相框使用手锯和直角尺，必须剔除订书钉，清理工作台计入课时。",
+        "closes": 1796205600,
+        "fields": {
+          "facilitator": "xiong",
+          "free_seats": 8,
+          "hours": 2,
+          "materials": [
+            "frame",
+            "hardwood"
+          ],
+          "skill": 1,
+          "tools": [
+            "hand-saw",
+            "square"
+          ]
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "studio",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "木作",
+          "旧料"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "frequency_cap": 2,
+      "hours": 3,
+      "materials": [
+        "frame",
+        "box",
+        "hardwood"
+      ],
+      "profile": "guest-a",
+      "skill": 1,
+      "tools": [
+        "hand-saw",
+        "square",
+        "mallet"
+      ]
+    },
+    "limit": 6,
+    "query": "看 改旧木框",
+    "request": "replay-normal"
+  }
+}

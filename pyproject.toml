@@ -1,0 +1,10 @@
+[project]
+name = "woodagain"
+version = "0.1.0"
+description = "旧料木作课程推荐"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
